@@ -81,13 +81,13 @@ The platform is structured into modular, decoupled microservices and engines des
         │ Trigger Auto-Restart                              ▼
 ┌─────────────────┐      Trigger Webhook         ┌────────────────────┐
 │   Automation    │ <─────────────────────────── │     AIOps Core     │
-│   Remediation   │                              │ (Anomaly/Correlator│
+│   Remediation   │                              │(Anomaly/Correlator)│
 └─────────────────┘                              └────────────────────┘
         │                                                   │
         │ Logs Resolution Details                           │ Logs Incident
         ▼                                                   ▼
 ┌─────────────────┐                              ┌────────────────────┐
-│  MTTR Reports   │ <─────────────────────────── │  ChatOps Dashboard │
+│  MTTR Reports   │ ───────────────────────────> │  ChatOps Dashboard │
 └─────────────────┘                              └────────────────────┘
 ```
 
