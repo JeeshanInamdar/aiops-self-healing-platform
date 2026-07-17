@@ -73,7 +73,8 @@ The platform is structured into modular, decoupled microservices and engines des
 ```
 ┌─────────────────┐       Metrics / Traces       ┌────────────────────┐
 │  Microservices  │ ───────────────────────────> │  OTel Collector /  │
-│ (Front/Order/AI)│                              │     Prometheus     │
+│ (Front/Order/AI)│                              │     Prometheus /   │
+|                 |                              |       Grafana      |
 └─────────────────┘                              └────────────────────┘
         ▲                                                   │
         │                                                   │ Scraped Alert
