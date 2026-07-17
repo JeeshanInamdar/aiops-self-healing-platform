@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AIOps Chat Assistant</title>
+</head>
+<body>
+
+<h1>AIOps Chat Assistant</h1>
+
+<input
+    id="question"
+    style="width:500px"
+    placeholder="Ask about incidents..."
+>
+
+<button onclick="askAI()">
+    Ask
+</button>
+
+<hr>
+
+<div id="response"></div>
+
+<script>
+
+async function askAI() {
+
+    const question =
+        document.getElementById("question").value;
+
+    const response =
+        await fetch(
+            "http://localhost:7000/ask",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type":
+                    "application/json"
+                },
+                body: JSON.stringify({
+                    question: question
+                })
+            }
+        );
+
+    const data =
+        await response.json();
+
+    document.getElementById(
+        "response"
+    ).innerHTML =
+        "<pre>" + data.answer + "</pre>";
+}
+
+</script>
+
+</body>
+</html>
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AIOps Chat Assistant</title>
+</head>
+<body>
+
+<h1>AIOps Chat Assistant</h1>
+
+<input
+    id="question"
+    style="width:500px"
+    placeholder="Ask about incidents..."
+>
+
+<button onclick="askAI()">
+    Ask
+</button>
+
+<hr>
+
+<div id="response"></div>
+
+<script>
+
+async function askAI() {
+
+    const question =
+        document.getElementById("question").value;
+
+    const response =
+        await fetch(
+            "http://localhost:7000/ask",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type":
+                    "application/json"
+                },
+                body: JSON.stringify({
+                    question: question
+                })
+            }
+        );
+
+    const data =
+        await response.json();
+
+    document.getElementById(
+        "response"
+    ).innerHTML =
+        "<pre>" + data.answer + "</pre>";
+}
+
+</script>
+
+</body>
+</html>
+

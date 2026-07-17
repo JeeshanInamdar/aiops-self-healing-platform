@@ -1,0 +1,61 @@
+.
+├── aiops_core
+│   ├── Dockerfile
+│   ├── anomaly_detector.py
+│   ├── event_correlator.py
+│   ├── events.jsonl
+│   ├── incidents.jsonl
+│   ├── main_aiops_engine.py
+│   ├── mttr_report.jsonl
+│   ├── mttr_tracker.py
+│   ├── predictive_alert.py
+│   ├── requirements.txt
+│   └── test.txt
+├── automation_remediation
+│   ├── Dockerfile
+│   ├── mttr_tracker.py
+│   ├── remediation_scripts
+│   │   └── restart_service.sh
+│   ├── requirements.txt
+│   └── webhook_receiver.py
+├── chatops
+│   ├── Dockerfile
+│   ├── chatbot.py
+│   ├── index.html
+│   ├── requirements.txt
+│   └── text.txt
+├── config
+│   ├── grafana
+│   │   ├── dashboards
+│   │   └── provisioning
+│   │       ├── dashboards
+│   │       │   └── dashboards.yml
+│   │       └── datasources
+│   │           └── datasources.yml
+│   ├── otel-collector
+│   │   └── otel-config.yml
+│   └── prometheus
+│       └── prometheus.yml
+├── docker-compose.yml
+├── project_structure.txt
+└── services
+    ├── frontend
+    │   ├── Dockerfile
+    │   ├── logging_config.py
+    │   ├── main.py
+    │   ├── requirements.txt
+    │   └── telemetry.py
+    ├── genai
+    │   ├── Dockerfile
+    │   ├── logging_config.py
+    │   ├── main.py
+    │   ├── requirements.txt
+    │   └── telemetry.py
+    └── order
+        ├── Dockerfile
+        ├── logging_config.py
+        ├── main.py
+        ├── requirements.txt
+        └── telemetry.py
+
+17 directories, 42 files

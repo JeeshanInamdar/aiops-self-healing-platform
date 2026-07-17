@@ -1,0 +1,28 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+
+  - job_name: "frontend"
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - frontend:8000
+
+  - job_name: "order"
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - order:8000
+
+  - job_name: "genai"
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - genai:8000
+
+  - job_name: "cadvisor"
+    metrics_path: /metrics
+    static_configs:
+      - targets:
+          - cadvisor:8080

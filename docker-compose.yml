@@ -1,0 +1,106 @@
+services:
+
+  frontend:
+    build: ./services/frontend
+    ports:
+      - "8000:8000"
+    environment:
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4317
+    depends_on:
+      - otel-collector
+
+  order:
+    build: ./services/order
+    ports:
+      - "8001:8000"
+    environment:
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4317
+    depends_on:
+      - otel-collector
+
+  genai:
+    build: ./services/genai
+    ports:
+      - "8002:8000"
+    environment:
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4317
+    depends_on:
+      - otel-collector
+
+  aiops-core:
+    build: ./aiops_core
+    container_name: aiops-core
+    depends_on:
+      - prometheus
+    volumes:
+      - ./aiops_core:/app
+
+  automation-engine:
+    build: ./automation_remediation
+    container_name: automation-engine
+    ports:
+      - "9000:9000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./aiops_core:/data
+  chatops:
+    build: ./chatops
+    container_name: chatops
+    ports:
+      - "7000:7000"
+    env_file:
+      - .env
+    volumes:
+      - ./aiops_core:/app/aiops_data
+
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:latest
+    command:
+      - "--config=/etc/otel-config.yml"
+    volumes:
+      - ./config/otel-collector/otel-config.yml:/etc/otel-config.yml
+    ports:
+      - "4317:4317"
+
+  jaeger:
+    image: jaegertracing/all-in-one:latest
+    ports:
+      - "16686:16686"
+
+  prometheus:
+    image: prom/prometheus:latest
+    volumes:
+      - ./config/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090"
+    depends_on:
+      - frontend
+      - order
+      - genai
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3001:3000"
+    volumes:
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      - prometheus
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:latest
+    container_name: cadvisor
+    privileged: true
+    devices:
+      - /dev/kmsg
+    ports:
+      - "8080:8080"
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker:/var/lib/docker:ro
+
+volumes:
+  grafana-data:
