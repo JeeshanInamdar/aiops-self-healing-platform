@@ -121,15 +121,15 @@ To stand up the entire architecture (microservices, metric collector pipelines, 
 
 ```bash
 # Clone the repository
-git clone https://github.com/jeeshaninamdar/jeeshaninamdar-aiops-self-healing-platform.git
-cd jeeshaninamdar-aiops-self-healing-platform
+git clone https://github.com/JeeshanInamdar/aiops-self-healing-platform.git
+cd aiops-self-healing-platform
 
 # Spin up all containerized services
-docker-compose up -d --build
+docker compose up -d --build
 ```
 
 ### Access Points
-*   **Grafana Dashboard:** `http://localhost:3000` (Default credentials: `admin` / `admin`)
+*   **Grafana Dashboard:** `http://localhost:3001` (Default credentials: `admin` / `admin`)
 *   **Prometheus Console:** `http://localhost:9090`
 *   **ChatOps Web Portal:** `http://localhost:5000` (or your configured custom port)
 *   **Webhook Receiver endpoint:** `http://localhost:5001/webhook`
