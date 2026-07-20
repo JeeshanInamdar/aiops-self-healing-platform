@@ -124,6 +124,7 @@ To stand up the entire architecture (microservices, metric collector pipelines, 
 # Clone the repository
 git clone https://github.com/JeeshanInamdar/aiops-self-healing-platform.git
 cd aiops-self-healing-platform
+touch .env
 
 # Spin up all containerized services
 docker compose up -d --build
