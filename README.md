@@ -9,7 +9,7 @@ An enterprise-grade, closed-loop AIOps solution designed to dramatically reduce 
 The platform is structured into modular, decoupled microservices and engines designed to run within a unified Docker network:
 
 ```directory
-└── jeeshaninamdar-aiops-self-healing-platform/
+└── aiops-self-healing-platform/
     ├── docker-compose.yml              # Multi-container orchestration config
     ├── project_structure.txt           # Tree structure export
     ├── aiops_core/                     # ML anomaly detection & correlation engine
