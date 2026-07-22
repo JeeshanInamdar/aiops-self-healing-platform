@@ -131,9 +131,9 @@ docker compose up -d --build
 ```
 
 ### Access Points
-*   **Grafana Dashboard:** `http://localhost:3000` (Default credentials: `admin` / `admin`)
+*   **Grafana Dashboard:** `http://localhost:3001` (Default credentials: `admin` / `admin`)
 *   **Prometheus Console:** `http://localhost:9090`
-*   **ChatOps Web Portal:** `http://localhost:5000` (or your configured custom port)
+*   **ChatOps Web Portal:** `http://localhost:7000` (or your configured custom port)
 *   **Webhook Receiver endpoint:** `http://localhost:5001/webhook`
 
 ---
