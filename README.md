@@ -147,5 +147,4 @@ Based on test runs logged under `mttr_report.jsonl`, the platform delivers signi
 | **Mean Time to Detect (MTTD)** | ~15 minutes | < 30 seconds | **96.6% Reduction** |
 | **Mean Time to Resolution (MTTR)**| ~45 minutes | < 2 minutes | **95.5% Reduction** |
 | **Alert Noise Suppression Rate**  | 0% (All alerts paged) | ~92.4% (Only correlated root causes) | **92.4% Less Noise** |
-
 ---
