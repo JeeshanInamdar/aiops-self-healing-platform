@@ -116,6 +116,15 @@ The platform is structured into modular, decoupled microservices and engines des
 
 ---
 
+## 🔧 Environment Setup
+
+Before deploying the platform, ensure Docker is installed and running on your system. Verify the installed versions with:
+
+```bash
+docker --version
+docker compose version
+python --version
+```
 ## 📦 Local Deployment
 
 To stand up the entire architecture (microservices, metric collector pipelines, dashboards, AIOps engine, and remediation webhook listeners) execute:
